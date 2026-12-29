@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Phiếu cân vịt xuất chuồng</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef1f5;--panel:#fff;--ink:#1d2330;--mute:#667085;--line:#d5dae3;--red:#c4271c;--blue:#1f5fd1;--green:#3a9a2f;--yel:#f6cf3c;--sel:#ffe3e0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1218;--panel:#1a1f29;--ink:#eef1f6;--mute:#9aa3b2;--line:#2d3442;--red:#ff6a5e;--sel:#4a2420;--blue:#2a4f9c}}
+:root[data-theme="dark"]{--bg:#0f1218;--panel:#1a1f29;--ink:#eef1f6;--mute:#9aa3b2;--line:#2d3442;--red:#ff6a5e;--sel:#4a2420;--blue:#2a4f9c}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:200px}
+body.sumv{padding-bottom:20px}body.sumv .w{display:none}
+header{background:var(--blue);color:#fff;padding:8px 12px;position:sticky;top:0;z-index:5}
+.nav{display:flex;gap:6px}
+.nav button{flex:1;background:rgba(255,255,255,.18);color:#fff;padding:8px}
+.nav button.on{background:#fff;color:var(--blue)}
+.tot{display:flex;gap:6px;margin-top:8px;text-align:center}
+.tot div{flex:1;background:rgba(255,255,255,.16);border-radius:8px;padding:4px 2px}
+.tot b{display:block;font-size:18px;font-variant-numeric:tabular-nums}.tot span{font-size:12px;opacity:.9}
+main{max-width:560px;margin:0 auto;padding:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px}
+.row{display:flex;gap:6px;margin-bottom:6px}
+select,.card input[type=text],.card input[type=tel]{font:inherit;padding:9px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-width:0;width:100%}
+.tb{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-bottom:12px;overflow:hidden}
+.th{background:var(--green);color:#fff;display:flex;justify-content:space-between;padding:8px 12px;font-weight:700;font-size:18px}
+.g{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:6px}
+.h{text-align:center;color:var(--mute);font-weight:700;font-size:14px}
+.c{height:44px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--red);font:700 18px inherit;font-variant-numeric:tabular-nums;padding:0}
+.c.on{background:var(--sel);border:2px solid var(--red)}
+.s{background:var(--yel);color:#1d2330;text-align:center;font-weight:700;border-radius:6px;padding:7px 0;font-size:15px;font-variant-numeric:tabular-nums}
+.big{text-align:center;color:var(--red);font:800 30px/1.3 inherit;padding:4px 0 8px;font-variant-numeric:tabular-nums}
+button{font:inherit;border:0;border-radius:8px;padding:11px 12px;font-weight:700;background:#1d2330;color:#fff}
+@media (prefers-color-scheme:dark){button:not(.go):not(.cc):not(.nv){background:#eef1f6;color:#0f1218}}
+button.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+button:focus-visible,input:focus-visible,select:focus-visible,.c:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+.acts{display:flex;gap:8px;margin:0 0 12px}.acts button{flex:1}
+.kt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.kt td,.kt th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right}
+.kt td:first-child,.kt th:first-child{text-align:left}.kt th{color:var(--mute);font-weight:600;font-size:13px}
+.kt tr.k{cursor:pointer}.kt small{display:block;color:var(--mute)}
+.kt tfoot td{font-weight:800;color:var(--red);font-size:18px;border:0}
+.w{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:2px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));z-index:9;box-shadow:0 -4px 14px rgba(0,0,0,.18)}
+.w .in{max-width:560px;margin:0 auto}
+.wr{display:flex;align-items:center;gap:10px}
+.num{flex:1;font:800 52px/1 inherit;color:var(--red);font-variant-numeric:tabular-nums;text-align:center}
+.go{background:var(--green);color:#fff;min-width:120px;padding:16px 10px;font-size:18px}
+.cc{background:#8a1c14;color:#fff}
+.st{font-size:13px;color:var(--mute);margin:2px 0 4px;min-height:18px;display:flex;justify-content:space-between;gap:8px}
+.mr{display:flex;gap:6px;margin-top:6px}.mr input{flex:1;min-width:0;font:inherit;padding:8px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.mr button{padding:8px 10px;font-size:14px}
+summary{font-weight:700}
+label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0}
+label input[type=number]{width:92px;font:inherit;padding:7px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);text-align:right}
+input[type=checkbox],input[type=radio]{width:22px;height:22px;flex:none}small{color:var(--mute)}
+#raw{font:12px ui-monospace,Menlo,monospace;color:var(--mute);word-break:break-all;max-height:80px;overflow:auto}
+.ds{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.ds div{background:var(--yel);color:#1d2330;border-radius:8px;text-align:center;padding:8px 4px}.ds b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.ds span{font-size:13px}.ds div:first-child{grid-column:span 2}.ds div:first-child b{font-size:34px;color:#c4271c}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:3px 10px;color:var(--red);font-weight:700;font-variant-numeric:tabular-nums}.mres div{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}.mres b{font-variant-numeric:tabular-nums;text-align:right}.mres .big2{color:var(--red);font-size:20px}.card.act{border:2px solid var(--red)}
+body.dtop{padding-bottom:20px}body.dtop header{position:static}
+body.dtop .w{position:sticky;top:0;bottom:auto;left:auto;right:auto;border-top:0;border-bottom:2px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.18);padding:8px 12px}
+.hide{display:none}
+/* chữ số to, đậm */
+.c{height:56px;min-width:0;white-space:nowrap;overflow:hidden;font-family:inherit;font-size:clamp(19px,6.4vw,27px);font-weight:800;color:var(--red);background:var(--panel);border:2px solid var(--line)}
+.s{font-size:clamp(17px,5vw,21px);font-weight:800;padding:9px 0}
+.h{font-size:17px;font-weight:800;color:var(--ink)}
+.th{font-size:22px;font-weight:800}
+.big{font-size:42px;font-weight:900;line-height:1.2;color:var(--red)}
+.num{font-family:inherit;font-size:60px;font-weight:900;line-height:1;color:var(--red)}
+.tot b{font-size:25px;font-weight:800}
+.mini,#mini{font-size:15px}
+.mres b{font-size:21px;font-weight:800}.mres .big2{font-size:28px;font-weight:900}
+.mres span{font-size:16px}
+.ds b{font-weight:900}.ds span{font-size:14px;font-weight:600}
+.kt td,.kt th{font-size:17px;font-weight:700}.kt th{font-weight:600}.kt tfoot td{font-size:22px;font-weight:900}
+.mr input{font-size:24px;font-weight:800}
+label input[type=number]{font-size:20px;font-weight:700}
+.go{font-size:20px;font-weight:800}
+/* chữ số vừa phải + thanh nhập nổi, kéo thả */
+.c{height:50px;font-size:clamp(17px,5.4vw,23px)}
+.s{font-size:clamp(15px,4.4vw,18px);padding:8px 0}
+.th{font-size:20px}.big{font-size:34px}
+.tot b{font-size:22px}
+.mres b{font-size:19px}.mres .big2{font-size:24px}
+.kt tfoot td{font-size:20px}
+body{padding-bottom:30px}
+.w{position:fixed;left:auto;right:auto;bottom:auto;top:auto;width:min(88vw,290px);padding:6px 8px;border:2px solid var(--line);border-radius:14px;box-shadow:0 8px 26px rgba(0,0,0,.4);z-index:30}
+.w .in{max-width:none;margin:0}
+.wh{display:flex;justify-content:space-between;align-items:center;gap:6px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;font-size:13px;color:var(--mute);padding:2px 2px 6px}
+.wb{padding:4px 9px;font-size:14px;flex:none}
+.w .st{font-size:12px;margin:2px 0}
+.wr{gap:6px}
+.num{font-size:40px}
+.go{font-size:16px;min-width:0;padding:10px 12px}
+.mr{margin-top:6px}.mr input{font-size:18px;padding:6px 8px}.mr button{padding:8px 10px;font-size:13px}
+.w.min .wr,.w.min .mr,.w.min .st{display:none}
+/* dòng đầu phiếu gọn */
+header{padding:4px 8px}
+.nav{gap:4px}.nav button{padding:5px 6px;font-size:14px;border-radius:6px}
+.tot{gap:4px;margin-top:4px}
+.tot div{padding:2px 1px;border-radius:6px}
+.tot b{font-size:17px;line-height:1.15}
+.tot span{font-size:11px;line-height:1.1}
+body.typing .w{display:none}
+.card input,.card select{scroll-margin-top:90px}
+.kp{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:6px}
+.kp.off{display:none}
+.kp button{padding:0;height:44px;font-size:20px;font-weight:800;background:var(--panel);color:var(--ink);border:1.5px solid var(--line);touch-action:manipulation}
+.w.min .kp{display:none}
+.kpw{width:min(80vw,270px)}.kpw.off{display:none}
+</style>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+<header>
+  <div class="nav"><button class="nv on" id="v1">Phiếu khách</button><button class="nv" id="v2">Tổng hợp ngày</button></div>
+  <div class="tot" id="tot1">
+    <div><b id="tH">0</b><span>con vịt</span></div>
+    <div><b id="tN">0</b><span>lần cân</span></div>
+    <div><b id="tG">0.0</b><span>cân (kg)</span></div>
+    <div><b id="tR">0.0</b><span>vịt thực (kg)</span></div>
+  </div>
+</header>
+<main>
+ <div id="view1">
+  <div class="card">
+    <div class="row"><select id="cs" aria-label="Chọn khách"></select><button id="newc" style="flex:none">+ Khách</button></div>
+    <div class="row"><button class="alt" id="svc" style="padding:10px 6px;font-size:15px">Lưu khách</button><button class="alt" id="lst" style="padding:10px 6px;font-size:15px">Khách đã lưu</button><button class="alt" id="delc2" style="padding:10px 6px;font-size:15px">Xóa khách</button></div>
+    <div id="ctl" class="hide" style="margin-bottom:8px"></div>
+    <div class="row"><input type="text" id="cname" placeholder="Tên khách" aria-label="Tên khách"></div>
+    <div class="row"><input type="text" id="cplate" placeholder="Biển số xe" aria-label="Biển số xe" autocapitalize="characters"><input type="tel" id="cphone" placeholder="Số điện thoại" aria-label="Số điện thoại"></div>
+    <div class="row"><input type="tel" id="cheads" inputmode="numeric" placeholder="Số lượng vịt (con)" aria-label="Số lượng vịt"></div>
+  </div>
+  <div class="card" id="mcard">
+    <div class="row" style="justify-content:space-between;align-items:center"><b>Bảng cân lồng</b><button class="alt" id="mtg" style="flex:none;padding:8px 10px">Ghi vào cân lồng</button></div>
+    <div id="mchips"></div>
+    <div class="row" style="align-items:center"><label style="flex:1;margin:0">Số lồng đã cân ở bảng (cái)<input type="number" id="mper" step="1" min="1"></label><button class="alt" id="mdel" style="flex:none;padding:8px 10px">Xóa số cuối</button></div>
+    <div class="row" style="align-items:center"><label style="flex:1;margin:0">Tổng số lồng trên xe<input type="number" id="mxe" step="1" min="1"></label></div>
+    <div class="mres" id="mres"></div>
+  </div>
+  <div id="tabs"></div>
+  <div class="card"><b>Tổng hợp khách này</b><table class="kt" id="ct"></table></div>
+  <div class="acts"><button id="xl1">Xuất file Excel của khách này</button></div>
+  <div class="acts"><button class="alt" id="copy1">Sao chép phiếu khách</button><button class="alt" id="delc">Xóa khách</button></div>
+ </div>
+ <div id="view2" class="hide">
+  <div class="card"><b id="dt">Tổng hợp ngày</b><div class="ds" id="dsum"></div><div class="scrollx"><table class="kt" id="dtab"></table></div></div>
+  <div class="acts"><button class="alt" id="copy2">Sao chép tổng hợp ngày</button><button class="alt" id="newday">Ngày mới</button></div>
+ </div>
+  <details class="card">
+    <summary>Cài đặt</summary>
+    <div id="btbox" style="padding:8px 0 10px;border-bottom:1px solid var(--line);margin-bottom:6px">
+      <b>Kết nối Bluetooth với cân</b>
+      <p id="btst" style="margin:6px 0;color:var(--mute);font-size:15px">Chưa kết nối</p>
+      <pre id="btlog" style="margin:6px 0;max-height:160px;overflow:auto;white-space:pre-wrap;word-break:break-all;font:12px ui-monospace,Menlo,monospace;color:var(--mute);background:var(--bg);border-radius:8px;padding:6px"></pre>
+      <button class="alt" id="btcp" style="padding:8px 12px;margin-bottom:6px">Sao chép nhật ký</button>
+      <div class="row"><button id="btscan">Tìm thiết bị</button><button class="alt" id="btoff">Ngắt kết nối</button></div>
+      <label>Hiện tất cả thiết bị Bluetooth quanh đây<input type="checkbox" id="btall"></label>
+      <div id="btlist"></div>
+      <small>Bấm "Tìm thiết bị", rồi chọn tên module Bluetooth của cân trong bảng hiện ra. Chỉ dùng được trên Chrome Android hoặc trình duyệt Bluefy (iPhone).</small>
+    </div>
+    <div id="hmbox" style="padding:8px 0 10px;border-bottom:1px solid var(--line);margin-bottom:6px">
+      <b>Đưa ra màn hình chính (Bluefy)</b>
+      <div style="margin:8px 0 4px;font-size:14px;color:var(--mute)">Địa chỉ trang – dán vào thanh địa chỉ Bluefy</div>
+      <div class="row"><input type="text" id="adr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Địa chỉ trang"><button class="alt" id="cpa" style="flex:none;padding:8px 12px">Sao chép</button></div>
+      <div style="margin:8px 0 4px;font-size:14px;color:var(--mute)">Địa chỉ Bluefy – dán vào Phím tắt (Mở URL)</div>
+      <div class="row"><input type="text" id="adb" readonly aria-label="Địa chỉ Bluefy"><button class="alt" id="cpb" style="flex:none;padding:8px 12px">Sao chép</button></div>
+      <div style="margin:8px 0 4px;font-size:14px;color:var(--mute)">Địa chỉ gốc thật của trang (thử dán vào thanh địa chỉ Bluefy)</div>
+      <div class="row"><input type="text" id="adg" readonly aria-label="Địa chỉ gốc"><button class="alt" id="cpg" style="flex:none;padding:8px 12px">Sao chép</button></div>
+      <small>Cách làm biểu tượng: mở app Phím tắt → dấu + → Thêm tác vụ → Mở URL → dán địa chỉ Bluefy → Chia sẻ → Thêm vào Màn hình chính.</small>
+    </div>
+    <p style="margin:10px 0 0"><b>Quy cách nhập tay</b></p>
+    <label><span>Dưới 100 kg: nhập đủ 2 số<br><small>61 → 61 kg</small></span><input type="radio" name="q" value="2-0"></label>
+    <label><span>Dưới 100 kg: nhập đủ 3 số<br><small>562 → 56.2 kg</small></span><input type="radio" name="q" value="3-1"></label>
+    <label><span>Trên 100 kg: nhập đủ 3 số<br><small>102 → 102 kg</small></span><input type="radio" name="q" value="3-0"></label>
+    <label><span>Trên 100 kg: nhập đủ 4 số<br><small>1024 → 102.4 kg</small></span><input type="radio" name="q" value="4-1"></label>
+    <label>Số lần đọc giống nhau để chốt<input type="number" id="need" step="1" min="2"></label>
+    <label>Sai lệch cho phép (kg)<input type="number" id="tol" step="0.05"></label>
+    <label>Chỉ chốt khi từ (kg)<input type="number" id="minw" step="0.1"></label>
+    <label>Tự chốt khi cân đứng<input type="checkbox" id="auto"></label>
+    <label>Đọc số thành tiếng khi chốt<input type="checkbox" id="say"></label>
+    <label>Giữ màn hình luôn sáng<input type="checkbox" id="awake"></label>
+    <label>Âm báo + đọc "qua cột" khi đầy 1 cột (5 ô)<input type="checkbox" id="altC"></label>
+    <label>Âm báo + đọc "qua trang" khi đầy 1 bảng (25 ô)<input type="checkbox" id="altT"></label>
+    <label>Hiện bàn phím số nhỏ riêng (kéo thả được, thay bàn phím điện thoại)<input type="checkbox" id="kpon"></label>
+    <label>Đảo ngược số (đầu XK3190)<input type="checkbox" id="rev"></label>
+    <p id="raw" aria-label="Dữ liệu thô từ cân"></p>
+  </details>
+</main>
+<div class="w kpw off" id="kpw"><div class="in"><div class="wh" id="kph"><span>⠿ Bàn phím số</span><span><button class="alt wb" id="kpx" aria-label="Đóng bàn phím số">×</button></span></div><div id="kpslot"></div></div></div>
+<div class="w" id="wid"><div class="in">
+  <div class="wh" id="wh"><span>⠿ Kéo thả</span><span style="display:flex;gap:6px"><button class="alt wb" id="kpb" aria-label="Bật hoặc tắt bàn phím số nhỏ">⌨</button><button class="alt wb" id="snd" aria-label="Bật hoặc tắt đọc số">🔊 Đọc</button><button class="alt wb" id="wmin" aria-label="Thu nhỏ hoặc mở rộng">–</button></span></div>
+  <div class="st"><span id="state">Chưa kết nối</span><span id="selt"></span></div>
+  <div class="st" id="mini" style="margin:0 0 4px;color:var(--ink);font-weight:600"></div>
+  <div class="wr">
+    <button class="alt" id="conn" style="padding:10px 8px;font-size:14px">Kết nối</button>
+    <div class="num" id="num">0.0</div>
+    <button class="go" id="lock">CHỐT SỐ</button>
+  </div>
+  <div class="mr"><input id="typed" type="text" inputmode="numeric" autocomplete="off" aria-label="Nhập tay"><button class="cc" id="del">Xóa ô</button></div>
+  <div class="kp" id="kp"><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="b" aria-label="Xóa số cuối">⌫</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="0">0</button><button data-k="c" aria-label="Xóa hết số đang nhập">C</button></div>
+</div></div>
+<script>
+const $=id=>document.getElementById(id);
+const S={thr:40,ded:2,need:6,tol:0.05,minw:1,rev:false,auto:true,q:"3-1",say:true,awake:true,altC:true,altT:true,btall:true,kp:true,adr:""};
+try{Object.assign(S,JSON.parse(localStorage.getItem("pc-set")||"{}"))}catch(e){}
+const mk=()=>({name:"",plate:"",phone:"",heads:"",mau:[],mper:"1",tabs:[Array(25).fill(null)]});
+let D={cs:[mk()],a:0};
+try{const x=JSON.parse(localStorage.getItem("pc2")||"null");if(x&&x.cs&&x.cs.length)D=x}catch(e){}
+let sel=null,cur=0,hist=[],armed=true,buf="",dev=null,pend={},view=1;
+const C=()=>D.cs[D.a];
+const sv=()=>{try{localStorage.setItem("pc-set",JSON.stringify(S))}catch(e){}};
+const sd=()=>{try{localStorage.setItem("pc2",JSON.stringify(D))}catch(e){}try{histSave()}catch(e){}};
+["need","tol","minw"].forEach(k=>{$(k).value=S[k];$(k).onchange=()=>{S[k]=parseFloat($(k).value)||0;sv();render()}});
+["auto","rev","say","awake","altC","altT","btall"].forEach(k=>{$(k).checked=S[k];$(k).onchange=()=>{S[k]=$(k).checked;sv();if(k==="awake")wake();if(k==="altC"&&S.altC){vib("c");alarm("c")}if(k==="altT"&&S.altT){vib("t");alarm("t")}if(k==="say"){syncSnd();if(S.say)speak(0)}}});
+const heads=c=>parseInt(c.heads)||0;
+let HIST={};try{HIST=JSON.parse(localStorage.getItem("pc-hist")||"{}")||{}}catch(e){}
+function hkey(c){const n=s=>(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/gi,"d").toLowerCase().replace(/[^a-z0-9]/g,"");const a=n(c.name),b=n(c.plate);return a&&b?a+"|"+b:""}
+function histOf(c){const k=hkey(c);return k&&HIST[k]?HIST[k]:null}
+function histSave(){
+  let ch=false;const d=new Date(),ds=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  D.cs.forEach(c=>{const k=hkey(c);if(!k)return;const b=lgOf(c).flatMap(t=>t.filter(v=>v!==null)),nb=parseInt(c.nbi)||b.length,sb=sum(b);
+    if(!(sb>0&&nb>0))return;const avg=Math.round(sb/nb*10000)/10000,h=HIST[k];
+    if(!h||Math.abs(h.avg-avg)>1e-6){HIST[k]={avg,date:ds,name:c.name,plate:c.plate};ch=true}});
+  if(ch)localStorage.setItem("pc-hist",JSON.stringify(HIST));
+}
+const tareOf=c=>{const b=lgOf(c).flatMap(t=>t.filter(v=>v!==null)),sb=sum(b),nb=parseInt(c.nbi)||b.length;let avg=nb?sb/nb:0,src="";if(!(sb>0&&nb>0)){const h=histOf(c);if(h){avg=h.avg;src=h.date.split("-").reverse().join("/")}}return{b,sb,nb,avg,src}};
+function netOf(c){const s=stats(c),t=tareOf(c),xe=parseInt(c.nxe)||s.n,ded=t.avg*xe;return{g:s.g,n:s.n,xe,ded,net:s.n?s.g-ded:0}}
+const f=n=>n.toFixed(1),sum=a=>a.reduce((s,v)=>s+(v||0),0),hao=v=>0;
+const filled=t=>t.filter(v=>v!==null);
+function stats(c){let n=0,g=0,d=0;c.tabs.forEach(t=>filled(t).forEach(v=>{n++;g+=v;d+=hao(v)}));return{n,g,d,r:g-d}}
+const lbl=(c,i)=>(c.name||"Khách "+(i+1))+(c.plate?" - "+c.plate:"");
+function render(){
+  document.body.classList.toggle("sumv",view===2);
+  $("view1").classList.toggle("hide",view!==1);$("view2").classList.toggle("hide",view!==2);
+  $("v1").classList.toggle("on",view===1);$("v2").classList.toggle("on",view===2);
+  const c=C(),st=stats(c);
+  $("mini").textContent=st.n+" lần · cân "+f(st.g)+" kg · thực "+f(netOf(c).net)+" kg";$("tN").textContent=st.n;$("tH").textContent=heads(c);$("tR").textContent=f(netOf(c).net);$("tG").textContent=f(st.g);
+  $("tot1").classList.toggle("hide",view!==1);
+  if(view===1){
+    $("cs").innerHTML=D.cs.map((x,i)=>`<option value="${i}"${i===D.a?" selected":""}>${i+1}. ${lbl(x,i)}</option>`).join("");
+    if(document.activeElement.id!=="cname")$("cname").value=c.name;
+    if(document.activeElement.id!=="cplate")$("cplate").value=c.plate;
+    if(document.activeElement.id!=="cphone")$("cphone").value=c.phone;
+    if(document.activeElement.id!=="cheads")$("cheads").value=c.heads||"";
+    normT(c.tabs);
+    let h="";
+    c.tabs.forEach((t,ti)=>{
+      h+=`<section class="tb"><div class="th"><span>BẢNG ${ti+1}</span><span>${f(sum(t))}</span></div><div class="g">`;
+      for(let k=0;k<5;k++)h+=`<div class="h">C${k+1}</div>`;
+      for(let r=0;r<5;r++)for(let k=0;k<5;k++){const i=k*5+r,v=t[i],on=sel&&sel[0]===ti&&sel[1]===i;
+        h+=`<button class="c${on?" on":""}" data-t="${ti}" data-i="${i}" aria-label="Bảng ${ti+1} cột ${k+1} hàng ${r+1}">${v===null?"":f(v)}</button>`}
+      for(let k=0;k<5;k++)h+=`<div class="s">${f(sum(t.slice(k*5,k*5+5)))}</div>`;
+      h+=`</div><div class="big">${f(sum(t))}</div></section>`;
+    });
+    $("tabs").innerHTML=h;renderB(c,st);
+    $("ct").innerHTML="<thead><tr><th>Bảng</th><th>Lần</th><th>Kg</th></tr></thead><tbody>"+c.tabs.map((t,i)=>!filled(t).length&&i>0?"":`<tr><td>Bảng ${i+1}</td><td>${filled(t).length}</td><td>${f(sum(t))}</td></tr>`).join("")+`</tbody><tfoot><tr><td>Tổng cân</td><td>${st.n}</td><td>${f(st.g)}</td></tr></tfoot>`+(()=>{const nt=netOf(c);return nt.ded?`<tbody><tr><td>Trừ lồng (${f(tareOf(c).avg)} × ${nt.xe})</td><td></td><td>-${f(nt.ded)}</td></tr></tbody><tfoot><tr><td>Vịt thực</td><td></td><td>${f(nt.net)}</td></tr></tfoot>`:""})()+(st.d?`<tbody><tr><td>Trừ hao</td><td></td><td>-${f(st.d)}</td></tr></tbody><tfoot><tr><td>Thực</td><td></td><td>${f(st.r)}</td></tr></tfoot>`:"");
+    $("selt").textContent=tgt==="mau"?"Đang ghi: cân lồng":sel?`Chọn: Bảng ${sel[0]+1}, C${Math.floor(sel[1]/5)+1} hàng ${sel[1]%5+1}`:"";
+  }else{
+    let n=0,g=0,d=0,r=0,hd=0;
+    const rows=D.cs.map((x,i)=>{const s=stats(x);n+=s.n;g+=s.g;d+=s.d;r+=netOf(x).net;hd+=heads(x);
+      return `<tr class="k" data-k="${i}"><td>${i+1}. ${x.name||"Khách "+(i+1)}<small>${x.plate||"chưa có biển số"}${x.phone?" · "+x.phone:""}</small></td><td>${heads(x)||"-"}</td><td>${s.n}</td><td>${f(s.g)}</td><td>${f(netOf(x).net)}</td></tr>`}).join("");
+    $("dt").textContent="Tổng hợp ngày "+new Date().toLocaleDateString("vi-VN")+" ("+D.cs.length+" khách)";
+    $("dsum").innerHTML=`<div><b>${f(r)}</b><span>tổng kg vịt thực cả ngày (đã trừ lồng)</span></div><div><b>${f(g)}</b><span>tổng cân chưa trừ lồng</span></div><div><b>${hd}</b><span>con vịt</span></div><div><b>${hd?f(r/hd):"-"}</b><span>kg trung bình/con</span></div><div><b>${D.cs.length}</b><span>khách</span></div><div><b>${n}</b><span>lần cân</span></div>`;
+    $("dtab").innerHTML=`<thead><tr><th>Khách</th><th>Con</th><th>Lần</th><th>Cân (kg)</th><th>Thực</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>Cả ngày</td><td>${hd}</td><td>${n}</td><td>${f(g)}</td><td>${f(r)}</td></tr></tfoot>`;
+  }
+}
+$("v1").onclick=()=>{view=1;render()};$("v2").onclick=()=>{view=2;render()};
+$("cs").onchange=()=>{D.a=+$("cs").value;sel=null;tgt="grid";sd();render()};
+$("newc").onclick=()=>{D.cs.push(mk());D.a=D.cs.length-1;sel=null;tgt="grid";sd();render();$("cname").focus()};
+[["cname","name"],["cplate","plate"],["cphone","phone"],["cheads","heads"]].forEach(([id,k])=>{$(id).oninput=()=>{C()[k]=$(id).value;sd()};$(id).onchange=render});
+$("dtab").onclick=e=>{const r=e.target.closest("tr.k");if(r){D.a=+r.dataset.k;view=1;sel=null;sd();render();scrollTo(0,0)}};
+$("tabs").onclick=e=>{const b=e.target.closest(".c");if(!b)return;tgt="grid";selL=null;const t=+b.dataset.t,i=+b.dataset.i;
+  sel=(sel&&sel[0]===t&&sel[1]===i)?null:[t,i];render()};
+let tgt="grid";
+function normT(T){while(T.length>1&&T[T.length-1].every(v=>v===null)&&T[T.length-2].includes(null))T.pop();if(!T[T.length-1].includes(null))T.push(Array(25).fill(null))}
+function renderB(c,st){
+  const t=tareOf(c),ded=t.avg*st.n;
+  $("mcard").classList.toggle("act",tgt==="mau");
+  $("mtg").textContent=tgt==="mau"?"Quay lại ghi bảng cân":"Ghi vào cân bì";
+  if(document.activeElement.id!=="mper")$("mper").value=c.nbi||"";
+  $("mper").placeholder=t.b.length?String(t.b.length):"";
+  $("mchips").innerHTML=t.b.length?t.b.map(v=>`<span>${f(v)}</span>`).join(""):'<small>Chưa có số cân bì. Bấm "Ghi vào cân bì" rồi cân hoặc nhập số.</small>';
+  let r=`<div><span>Tổng cân bì</span><b>${f(t.sb)} kg</b></div>`;
+  if(t.nb)r+=`<div><span>Bình quân mỗi bì (${t.nb} bì)</span><b>${t.avg.toFixed(2)} kg</b></div>`;
+  if(t.nb&&st.n)r+=`<div><span>Trừ bì cả xe (${st.n} lần cân)</span><b>-${f(ded)} kg</b></div><div><span>Vịt thực (sau trừ bì)</span><b class="big2">${f(st.g-ded)} kg</b></div>`;
+  $("mres").innerHTML=r;
+}
+function renderM(c,st){
+  const m=c.mau||[],per=parseInt(c.mper)||1,tot=sum(m),con=m.length*per,avg=con?tot/con:0,h=heads(c);
+  $("mcard").classList.toggle("act",tgt==="mau");
+  $("mtg").textContent=tgt==="mau"?"Quay lại ghi bảng cân":"Ghi vào cân mẫu";
+  if(document.activeElement.id!=="mper")$("mper").value=c.mper||"1";
+  $("mchips").innerHTML=m.length?m.map(v=>`<span>${f(v)}</span>`).join(""):'<small>Chưa có số cân mẫu. Bấm "Ghi vào cân mẫu" rồi cân hoặc nhập số.</small>';
+  let r=`<div><span>Đã cân mẫu</span><b>${m.length} lần · ${con} con · ${f(tot)} kg</b></div>`;
+  if(con)r+=`<div><span>Bình quân</span><b>${avg.toFixed(2)} kg/con</b></div>`;
+  if(con&&h){const est=avg*h;r+=`<div><span>Ước tính cả xe (${h} con)</span><b class="big2">${f(est)} kg</b></div>`;
+    if(st.n)r+=`<div><span>Cân thực tế đến nay</span><b>${f(st.g)} kg (${st.g-est>=0?"+":""}${f(st.g-est)})</b></div>`}
+  else if(con)r+=`<div><span>Nhập số lượng vịt ở trên để tính cả xe</span><b></b></div>`;
+  $("mres").innerHTML=r;
+}
+let selL=null;
+function lgOf(c){if(!c.lg){c.lg=[Array(25).fill(null)];if(c.bi&&c.bi.length)c.bi.slice(0,25).forEach((v,i)=>{c.lg[0][i]=v})}return c.lg}
+function putL(c,v){const L=lgOf(c);if(selL&&L[selL[0]]){const tt=L[selL[0]],ii=selL[1],wn=tt[ii]===null;tt[ii]=v;selL=null;if(wn)fillAlert(tt,ii);return}for(const t of L){const i=t.indexOf(null);if(i>=0){t[i]=v;fillAlert(t,i);return}}const t=Array(25).fill(null);t[0]=v;L.push(t)}
+function renderB(c,st){
+  const L=lgOf(c);normT(L);
+  if(selL&&!L[selL[0]])selL=null;
+  const t=tareOf(c),xe=netOf(c).xe,ded=netOf(c).ded;
+  $("mcard").classList.toggle("act",tgt==="mau");
+  $("mtg").textContent=tgt==="mau"?"Quay lại ghi bảng cân vịt":"Ghi vào cân lồng";
+  if(document.activeElement.id!=="mxe")$("mxe").value=c.nxe||"";$("mxe").placeholder=String(st.n);
+  if(document.activeElement.id!=="mper")$("mper").value=c.nbi||"";
+  $("mper").placeholder=t.b.length?String(t.b.length):"";
+  let h="";
+  L.forEach((tb,ti)=>{
+    h+=`<div class="tb" style="margin:8px 0"><div class="th" style="background:#b5651d"><span>BẢNG CÂN LỒNG ${ti+1}</span><span>${f(sum(tb))}</span></div><div class="g">`;
+    for(let k=0;k<5;k++)h+=`<div class="h">C${k+1}</div>`;
+    for(let r=0;r<5;r++)for(let k=0;k<5;k++){const i=k*5+r,v=tb[i],on=selL&&selL[0]===ti&&selL[1]===i;
+      h+=`<button class="c${on?" on":""}" data-t="${ti}" data-i="${i}" aria-label="Lồng bảng ${ti+1} cột ${k+1} hàng ${r+1}">${v===null?"":f(v)}</button>`}
+    for(let k=0;k<5;k++)h+=`<div class="s">${f(sum(tb.slice(k*5,k*5+5)))}</div>`;
+    h+=`</div><div class="big">${f(sum(tb))}</div></div>`;
+  });
+  $("mchips").innerHTML=h;
+  let r=`<div><span>Tổng cân lồng (${t.b.length} mã cân)</span><b>${f(t.sb)} kg</b></div>`;
+  if(t.avg)r+=`<div><span>Bình quân mỗi lồng (${t.src?"lấy từ ngày "+t.src+", khách trùng tên và biển số":t.nb+" lồng"})</span><b>${t.avg.toFixed(2)} kg</b></div>`;
+  else r+=`<div><span>Nhập số lồng ở trên để tính bình quân</span><b></b></div>`;
+  if(t.avg&&xe)r+=`<div><span>Tổng kg lồng trên xe (${xe} lồng × ${t.avg.toFixed(2)} kg)</span><b class="big2">${f(ded)} kg</b></div>`;
+  if(t.avg&&xe&&st.n)r+=`<div><span>Tổng cân vịt (chưa trừ lồng)</span><b>${f(st.g)} kg</b></div><div><span>Vịt thực (cân vịt − kg lồng)</span><b class="big2">${f(st.g-ded)} kg</b></div>`;
+  $("mres").innerHTML=r;
+}
+$("mchips").onclick=e=>{const b=e.target.closest(".c");if(!b)return;const t=+b.dataset.t,i=+b.dataset.i;sel=null;tgt="mau";selL=(selL&&selL[0]===t&&selL[1]===i)?null:[t,i];render()};
+$("mtg").onclick=()=>{tgt=tgt==="mau"?"grid":"mau";sel=null;selL=null;render();$("state").textContent=tgt==="mau"?"Đang ghi vào cân lồng":"Đang ghi vào bảng cân"};
+$("mdel").onclick=()=>{const L=lgOf(C());for(let ti=L.length-1;ti>=0;ti--){for(let i=24;i>=0;i--){if(L[ti][i]!==null){L[ti][i]=null;selL=null;sd();render();return}}}};
+$("mper").oninput=()=>{C().nbi=$("mper").value;sd()};$("mper").onchange=render;$("mxe").oninput=()=>{C().nxe=$("mxe").value;sd()};$("mxe").onchange=render;
+let alarmed="";
+function alarm(kind){
+  const t=kind==="t";alarmed=t?"Đầy 1 bảng cân":"Đầy 1 cột";
+  try{navigator.vibrate&&navigator.vibrate(t?[300,120,300,120,300]:[120,80,120])}catch(e){}
+  try{const c=new (window.AudioContext||window.webkitAudioContext)();let at=c.currentTime;
+    (t?[[660,.28],[880,.28],[1175,.45]]:[[988,.12],[988,.12]]).forEach(([fr,d])=>{const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=fr;g.gain.value=.3;o.connect(g);g.connect(c.destination);o.start(at);o.stop(at+d);at+=d+.06})}catch(e){}
+  $("state").textContent=alarmed;
+}
+function fillAlert(t,i){
+  if(!t.includes(null)){if(S.altT)alarm("t");return}
+  const k=Math.floor(i/5);
+  if(!t.slice(k*5,k*5+5).includes(null)&&S.altC)alarm("c");
+}
+function put(v){
+  const c=C();
+  if(tgt==="mau"){putL(c,v);sd();render();return}
+  if(sel){const tt=c.tabs[sel[0]],ii=sel[1],wn=tt[ii]===null;tt[ii]=v;sel=null;if(wn)fillAlert(tt,ii)}
+  else{let done=false;
+    for(const t of c.tabs){const i=t.indexOf(null);if(i>=0){t[i]=v;done=true;fillAlert(t,i);break}}
+    if(!done){const t=Array(25).fill(null);t[0]=v;c.tabs.push(t)}}
+  sd();render();
+}
+function beep(){
+  try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}
+  try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator();o.frequency.value=880;o.connect(c.destination);o.start();o.stop(c.currentTime+.15)}catch(e){}
+}
+function speak(v){
+  if(!S.say||!window.speechSynthesis)return;
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(f(v).replace(".0","").replace("."," phẩy "));u.lang="vi-VN";u.rate=1.1;speechSynthesis.speak(u)}catch(e){}
+}
+let wl=null;
+async function wake(){
+  if(!S.awake){try{if(wl)await wl.release()}catch(e){}wl=null;return}
+  if(!("wakeLock" in navigator)){$("state").textContent="Trình duyệt này không giữ sáng màn hình được";return}
+  try{if(!wl){wl=await navigator.wakeLock.request("screen");wl.addEventListener("release",()=>{wl=null})}}catch(e){}
+}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")wake()});
+document.addEventListener("click",wake);
+function lock(v){if(view!==1){view=1}armed=false;hist=[];alarmed="";put(v);if(!alarmed)beep();speak(v);$("state").textContent=(alarmed?alarmed+" · ":"")+"Đã chốt "+f(v)+" kg. Dỡ hàng để cân tiếp"}
+$("lock").onclick=()=>{if(cur>=S.minw)lock(cur);else $("state").textContent="Chưa có số trên cân để chốt"};
+const QX={"2-0":["61","61"],"3-1":["562","56.2"],"3-0":["102","102"],"4-1":["1024","102.4"]};
+const qd=()=>{const [n,d]=S.q.split("-").map(Number);return{n,d}};
+function qph(){$("typed").placeholder="Nhập đủ "+qd().n+" số (vd "+QX[S.q][0]+" → "+QX[S.q][1]+" kg)"}
+$("typed").oninput=()=>{const {n,d}=qd();let s=$("typed").value.replace(/\D/g,"");
+  if(s.length>=n){s=s.slice(0,n);$("typed").value="";const v=Math.round(parseInt(s,10)/(d?10:1)*10)/10;if(v>0){put(v);speak(v);$("state").textContent="Đã ghi "+f(v)+" kg"}}
+  else{$("typed").value=s;if(s)$("state").textContent="Đã nhập "+s.length+"/"+n+" số"}};
+document.querySelectorAll("input[name=q]").forEach(r=>{r.checked=r.value===S.q;r.onchange=()=>{S.q=r.value;sv();qph();$("typed").value=""}});
+qph();
+$("del").onclick=()=>{if(selL){const L=lgOf(C());if(L[selL[0]])L[selL[0]][selL[1]]=null;selL=null;sd();render();return}if(sel){C().tabs[sel[0]][sel[1]]=null;sel=null;sd();render()}else $("state").textContent="Bấm vào ô cần xóa trước"};
+function twice(id,txt,fn){const b=$(id);if(pend[id]){pend[id]=0;b.textContent=txt;fn()}else{pend[id]=1;b.textContent="Bấm lần nữa để xác nhận";setTimeout(()=>{pend[id]=0;b.textContent=txt},3000)}}
+$("delc").onclick=()=>twice("delc","Xóa khách",()=>{D.cs.splice(D.a,1);if(!D.cs.length)D.cs.push(mk());D.a=Math.max(0,Math.min(D.a,D.cs.length-1));sel=null;sd();render()});
+$("newday").onclick=()=>twice("newday","Ngày mới",()=>{D={cs:[mk()],a:0};sel=null;sd();view=1;render()});
+async function cp(t,msg){try{await navigator.clipboard.writeText(t);$("state").textContent=msg}catch(e){$("state").textContent="Không sao chép được, hãy chụp màn hình"}}
+function txtC(c,i){const s=stats(c);let t=`Khách: ${c.name||"Khách "+(i+1)}\nBiển số: ${c.plate}\nSĐT: ${c.phone}\nSố con: ${heads(c)}\n`;
+  c.tabs.forEach((x,k)=>{if(k>0&&!filled(x).length)return;t+=`Bảng ${k+1}: `+[0,1,2,3,4].map(m=>f(sum(x.slice(m*5,m*5+5)))).join(" | ")+` = ${f(sum(x))}\n`});
+  const tb=tareOf(c),nt=netOf(c);if(tb.avg&&nt.ded)t+=`Lồng: ${tb.src?"lấy từ ngày "+tb.src:tb.nb+" cái"}, bình quân ${tb.avg.toFixed(2)} kg/lồng × ${nt.xe} lồng trên xe, trừ ${f(nt.ded)} kg\n`;
+  return t+`Lần cân: ${s.n}\nTổng cân: ${f(s.g)} kg`+(nt.ded?`\nVịt thực (đã trừ lồng): ${f(nt.net)} kg`:"")}
+$("copy1").onclick=()=>cp(txtC(C(),D.a),"Đã sao chép phiếu khách");
+$("copy2").onclick=()=>{let g=0,r=0,n=0,hd=0;const l=D.cs.map((c,i)=>{const s=stats(c);g+=s.g;r+=netOf(c).net;n+=s.n;hd+=heads(c);return `${i+1}. ${c.name||"Khách "+(i+1)} | ${c.plate} | ${c.phone} | ${heads(c)} con | ${s.n} lần | ${f(s.g)} kg | thực ${f(netOf(c).net)} kg`});
+  cp(`Tổng hợp ngày ${new Date().toLocaleDateString("vi-VN")}\n`+l.join("\n")+`\nCả ngày: ${hd} con | ${n} lần | ${f(g)} kg | thực ${f(r)} kg`,"Đã sao chép tổng hợp ngày")};
+
+function show(v){cur=v;$("num").textContent=f(v)}
+function parseLine(l){
+  l=l.trim();if(!l)return null;
+  let m=l.match(/-?\d+(?:\.\d+)?/);if(!m)return null;let s=m[0];
+  if(S.rev||l.startsWith("=")){const d=l.replace(/^=/,"").match(/\d+(?:\.\d+)?/);if(!d)return null;s=d[0].split("").reverse().join("")}
+  const v=parseFloat(s);return isNaN(v)?null:v;
+}
+function feed(v){
+  show(v);
+  if(v<S.minw){armed=true;hist=[];$("state").textContent="Chờ hàng lên cân";return}
+  if(!armed||!S.auto)return;
+  hist.push(v);if(hist.length>S.need)hist.shift();
+  const ok=hist.length>=S.need&&Math.max(...hist)-Math.min(...hist)<=S.tol;
+  $("state").textContent=ok?"Đã đứng":`Đang dao động ${hist.length}/${S.need}`;
+  if(ok)lock(v);
+}
+function onData(ev){
+  const t=new TextDecoder().decode(ev.target.value);
+  $("raw").textContent=($("raw").textContent+t.replace(/\r/g,"\\r").replace(/\n/g,"\\n")).slice(-300);
+  buf+=t;const p=buf.split(/[\r\n]+/);buf=p.pop();if(buf.length>60)buf="";
+  p.forEach(l=>{const v=parseLine(l);if(v!==null)feed(v)});
+}
+const U=[["0000ffe0-0000-1000-8000-00805f9b34fb","0000ffe1-0000-1000-8000-00805f9b34fb"],["6e400001-b5a0-f393-e0a9-e50e24dcca9e","6e400003-b5a0-f393-e0a9-e50e24dcca9e"],["0000fff0-0000-1000-8000-00805f9b34fb","0000fff1-0000-1000-8000-00805f9b34fb"],["49535343-fe7d-4ae5-8fa9-9fafd205e455","49535343-1e4d-4bd9-ba61-23c647249616"],["0000ae00-0000-1000-8000-00805f9b34fb","0000ae02-0000-1000-8000-00805f9b34fb"],["0000ffb0-0000-1000-8000-00805f9b34fb","0000ffb2-0000-1000-8000-00805f9b34fb"],["0000ffe5-0000-1000-8000-00805f9b34fb","0000ffe4-0000-1000-8000-00805f9b34fb"]];
+$("conn").onclick=async()=>{
+  if(dev&&dev.gatt.connected){dev.gatt.disconnect();return}
+  if(!navigator.bluetooth){$("state").textContent="Hãy mở bằng Chrome trên Android để dùng Bluetooth";return}
+  try{
+    $("state").textContent="Đang tìm thiết bị...";
+    dev=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:U.map(u=>u[0])});
+    dev.addEventListener("gattserverdisconnected",()=>{$("conn").textContent="Kết nối";$("state").textContent="Mất kết nối"});
+    const srv=await dev.gatt.connect();let ch=null;
+    for(const [s,c] of U){try{ch=await (await srv.getPrimaryService(s)).getCharacteristic(c);break}catch(e){}}
+    if(!ch){$("state").textContent="Không tìm thấy kênh dữ liệu của module này";dev.gatt.disconnect();return}
+    await ch.startNotifications();ch.addEventListener("characteristicvaluechanged",onData);
+    $("conn").textContent="Ngắt";$("state").textContent="Đã kết nối "+(dev.name||"cân");
+  }catch(e){$("state").textContent="Không kết nối được: "+(e.name==="NotFoundError"?"chưa chọn thiết bị":e.message)}
+};
+let CT=[],CL=[],pendCT="";try{CT=JSON.parse(localStorage.getItem("pc-ct")||"[]")||[]}catch(e){}
+const saveCT=()=>{try{localStorage.setItem("pc-ct",JSON.stringify(CT))}catch(e){}};
+const esc=s=>String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+function ckey(c){const n=s=>(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/gi,"d").toLowerCase().replace(/[^a-z0-9]/g,"");return n(c.name)+"|"+n(c.plate)}
+function allCT(){const m=new Map();CT.forEach(c=>m.set(ckey(c),{name:c.name,plate:c.plate,phone:c.phone}));Object.values(HIST).forEach(h=>{const k=ckey(h);if(!m.has(k))m.set(k,{name:h.name,plate:h.plate,phone:""})});return [...m.values()].sort((a,b)=>(a.name||"").localeCompare(b.name||"","vi"))}
+function renderCT(){
+  CL=allCT();
+  $("ctl").innerHTML=CL.length?CL.map((c,i)=>{const h=HIST[hkey(c)];
+    return `<div style="display:flex;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)"><div style="flex:1;min-width:0"><b>${esc(c.name)||"(chưa có tên)"}</b><br><small>${esc(c.plate)} ${esc(c.phone)}${h?" · lồng "+h.avg.toFixed(2)+" kg":""}</small></div><button class="alt" data-a="pick" data-i="${i}" style="flex:none;padding:8px 10px">Chọn</button><button class="alt" data-a="del" data-i="${i}" style="flex:none;padding:8px 10px">${pendCT===ckey(c)?"Chắc chưa?":"Xóa"}</button></div>`}).join(""):"<small>Chưa lưu khách nào. Nhập tên, biển số rồi bấm Lưu khách.</small>";
+}
+$("svc").onclick=()=>{const c=C();
+  if(!c.name&&!c.plate){$("state").textContent="Nhập tên hoặc biển số trước khi lưu khách";return}
+  const k=ckey(c),i=CT.findIndex(x=>ckey(x)===k),o={name:c.name,plate:c.plate,phone:c.phone};
+  if(i>=0)CT[i]=o;else CT.push(o);saveCT();sd();
+  const b=$("svc");b.textContent="Đã lưu";setTimeout(()=>{b.textContent="Lưu khách"},1500);
+  $("state").textContent="Đã lưu khách "+(c.name||c.plate);
+  if(!$("ctl").classList.contains("hide"))renderCT();
+};
+$("lst").onclick=()=>{const p=$("ctl");if(p.classList.contains("hide")){renderCT();p.classList.remove("hide")}else p.classList.add("hide")};
+$("ctl").onclick=e=>{const b=e.target.closest("button");if(!b)return;const c=CL[+b.dataset.i];if(!c)return;
+  if(b.dataset.a==="pick"){
+    const cur=C();
+    if(!cur.name&&!cur.plate&&!cur.phone&&!stats(cur).n){cur.name=c.name;cur.plate=c.plate;cur.phone=c.phone}
+    else{const x=mk();x.name=c.name;x.plate=c.plate;x.phone=c.phone;D.cs.push(x);D.a=D.cs.length-1}
+    sel=null;selL=null;tgt="grid";sd();$("ctl").classList.add("hide");render();scrollTo(0,0);
+  }else{
+    const k=ckey(c);
+    if(pendCT===k){
+      CT=CT.filter(x=>ckey(x)!==k);saveCT();
+      const hk=hkey(c);if(hk&&HIST[hk]){delete HIST[hk];try{localStorage.setItem("pc-hist",JSON.stringify(HIST))}catch(e){}}
+      pendCT="";renderCT();render();
+    }else{pendCT=k;renderCT();setTimeout(()=>{if(pendCT===k){pendCT="";renderCT()}},3000)}
+  }
+};
+$("delc2").onclick=()=>twice("delc2","Xóa khách",()=>{D.cs.splice(D.a,1);if(!D.cs.length)D.cs.push(mk());D.a=Math.max(0,Math.min(D.a,D.cs.length-1));sel=null;selL=null;tgt="grid";sd();render()});
+let dl=null;
+async function saveFile(name,data){
+  if(dl){await dl.save({filename:name,data});return}
+  const b=new Blob([data],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+  const u=URL.createObjectURL(b),a=document.createElement("a");
+  a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),5000);
+}
+(async()=>{try{dl=window.claude?await claude.use("downloads"):null}catch(e){dl=null}})();
+function buildXlsx(c,idx){
+  const st=stats(c),L="BCDEF",refs=[];
+  const A=[["PHIẾU CÂN VỊT XUẤT CHUỒNG"],["Khách",c.name||"Khách "+(idx+1)],["Biển số xe",c.plate||null],["Số điện thoại",c.phone||null],["Số lượng vịt (con)",heads(c)||null],["Ngày",new Date().toLocaleDateString("vi-VN")],[]];
+  const m=c.mau||[],per=parseInt(c.mper)||1;
+  if(m.length){
+    A.push(["CÂN MẪU VỊT"]);A.push(["Số cân (kg)",...m]);const mr=A.length;
+    const rng=`B${mr}:${XLSX.utils.encode_col(m.length)}${mr}`;
+    A.push(["Số con mỗi lần cân",per]);const pr=A.length;
+    const avg=sum(m)/(m.length*per);
+    A.push(["Bình quân (kg/con)",{t:"n",v:Math.round(avg*1000)/1000,f:`SUM(${rng})/(COUNT(${rng})*B${pr})`}]);const ar=A.length;
+    if(heads(c))A.push(["Ước tính cả xe (kg)",{t:"n",v:Math.round(avg*heads(c)*10)/10,f:`B${ar}*B5`}]);
+    A.push([]);
+  }
+  const tb=tareOf(c);let biAvgRow=0;
+  if(!tb.b.length&&tb.avg){A.push(["Bình quân mỗi lồng (kg, lấy từ ngày "+tb.src+")",Math.round(tb.avg*1000)/1000]);biAvgRow=A.length;A.push([]);}
+  if(tb.b.length){
+    A.push(["CÂN LỒNG"]);A.push(["Số cân lồng (kg)",...tb.b]);const br=A.length;
+    const rg=`B${br}:${XLSX.utils.encode_col(tb.b.length)}${br}`;
+    A.push(["Số lồng (cái)",tb.nb]);const nr=A.length;
+    A.push(["Bình quân mỗi lồng (kg)",{t:"n",v:Math.round(tb.avg*1000)/1000,f:`SUM(${rg})/B${nr}`}]);
+    biAvgRow=A.length;A.push([]);
+  }
+  c.tabs.forEach((t,ti)=>{
+    if(ti>0&&!filled(t).length)return;
+    A.push(["BẢNG "+(ti+1)]);A.push([null,"C1","C2","C3","C4","C5"]);
+    const top=A.length+1;
+    for(let r=0;r<5;r++){const row=["Hàng "+(r+1)];for(let k=0;k<5;k++){const v=t[k*5+r];row.push(v===null?null:v)}A.push(row)}
+    const tot=["Tổng cột"];
+    for(let k=0;k<5;k++)tot.push({t:"n",v:sum(t.slice(k*5,k*5+5)),f:`SUM(${L[k]}${top}:${L[k]}${top+4})`});
+    A.push(tot);const tr=A.length;
+    A.push(["Tổng bảng",{t:"n",v:sum(t),f:`SUM(B${tr}:F${tr})`}]);refs.push("B"+A.length);
+    A.push([]);
+  });
+  A.push(["TỔNG SỐ LẦN CÂN",st.n]);
+  A.push(["TỔNG KG",{t:"n",v:st.g,f:refs.join("+")||"0"}]);const kr=A.length;
+  let nr2=kr;if(biAvgRow){A.push(["Tổng số lồng trên xe",netOf(c).xe]);const xr=A.length;A.push(["TỔNG KG LỒNG TRÊN XE (trừ vào cân vịt)",{t:"n",v:Math.round(netOf(c).ded*10)/10,f:`B${biAvgRow}*B${xr}`}]);const dr=A.length;A.push(["VỊT THỰC (kg)",{t:"n",v:Math.round(netOf(c).net*10)/10,f:`B${kr}-B${dr}`}]);nr2=A.length}
+  if(heads(c))A.push(["Kg trung bình/con",{t:"n",v:Math.round(netOf(c).net/heads(c)*100)/100,f:`B${nr2}/B5`}]);
+  const ws=XLSX.utils.aoa_to_sheet(A);
+  ws["!cols"]=[{wch:22},{wch:12},{wch:12},{wch:12},{wch:12},{wch:12}];
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Phiếu cân");
+  return XLSX.write(wb,{bookType:"xlsx",type:"array"});
+}
+$("xl1").onclick=async()=>{
+  const c=C(),d=new Date();
+  if(!window.XLSX){$("state").textContent="Chưa tải được thư viện Excel, hãy kiểm tra mạng rồi thử lại";return}
+  if(!stats(c).n){$("state").textContent="Khách này chưa có số cân để xuất";return}
+  const ds=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  const nm=(c.plate||c.name||"khach"+(D.a+1)).replace(/[^\p{L}\p{N}\-]+/gu,"_");
+  try{await saveFile(`Phieu-can_${nm}_${ds}.xlsx`,buildXlsx(c,D.a));$("state").textContent="Đã xuất file Excel"}
+  catch(e){$("state").textContent=e&&e.code==="declined"?"Đã hủy lưu file":e&&e.code==="host_unavailable"?"Ứng dụng này chưa lưu được file, hãy mở trang trên trình duyệt":"Không xuất được file: "+(e&&e.message||"lỗi")}
+};
+let pendAl="",spk=0;
+function flushAlarm(){if(pendAl){const k=pendAl;pendAl="";alarm(k)}}
+function vib(kind){
+  const p=kind==="t"?[300,120,300,120,300]:[120,80,120];
+  try{if(navigator.vibrate){navigator.vibrate(p);return}}catch(e){}
+  try{const l=$("hap");let at=0;p.forEach((d,i)=>{if(i%2===0)setTimeout(()=>l.click(),at);at+=d})}catch(e){}
+}
+function alarm(kind){
+  const t=kind==="t";
+  try{const c=new (window.AudioContext||window.webkitAudioContext)();let at=c.currentTime;
+    (t?[[660,.28],[880,.28],[1175,.45]]:[[988,.12],[988,.12]]).forEach(([fr,d])=>{const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=fr;g.gain.value=.3;o.connect(g);g.connect(c.destination);o.start(at);o.stop(at+d);at+=d+.06})}catch(e){}
+}
+function fillAlert(t,i){
+  if(!t.includes(null)){if(S.altT){alarmed="Đầy 1 bảng cân";pendAl="t";vib("t")}return}
+  const k=Math.floor(i/5);
+  if(!t.slice(k*5,k*5+5).includes(null)&&S.altC){alarmed="Đầy 1 cột";pendAl="c";vib("c")}
+}
+function speak(v){
+  if(!S.say||!window.speechSynthesis){flushAlarm();return}
+  try{speechSynthesis.cancel();const id=++spk,u=new SpeechSynthesisUtterance(f(v).replace(".0","").replace("."," phẩy "));u.lang="vi-VN";u.rate=1.1;
+    const done=()=>{if(id===spk)setTimeout(flushAlarm,150)};u.onend=done;u.onerror=done;speechSynthesis.speak(u);
+    setTimeout(()=>{if(id===spk)flushAlarm()},5000)}catch(e){flushAlarm()}
+}
+function vib(){}
+function sayWords(kind){
+  if(!S.say||!window.speechSynthesis)return;
+  try{const u=new SpeechSynthesisUtterance(kind==="t"?"Qua trang":"Qua cột");u.lang="vi-VN";u.rate=1.05;speechSynthesis.speak(u)}catch(e){}
+}
+function alarm(kind){
+  const t=kind==="t";
+  try{const c=new (window.AudioContext||window.webkitAudioContext)();let at=c.currentTime;
+    (t?[[660,.28],[880,.28],[1175,.45]]:[[988,.12],[988,.12]]).forEach(([fr,d])=>{const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=fr;g.gain.value=.3;o.connect(g);g.connect(c.destination);o.start(at);o.stop(at+d);at+=d+.06})}catch(e){}
+  setTimeout(()=>sayWords(kind),t?1300:450);
+}
+const BT_SVC=U.map(u=>u[0]);
+function btMsg(t){$("btst").textContent=t;$("state").textContent=t}
+function btUI(){const on=!!(dev&&dev.gatt&&dev.gatt.connected);$("conn").textContent=on?"Ngắt":"Kết nối";$("btoff").disabled=!on;$("btscan").textContent=on?"Tìm thiết bị khác":"Tìm thiết bị"}
+let btQuiet=false;
+function btGone(){btUI();if(btQuiet){btQuiet=false;return}btMsg("Mất kết nối với cân")}
+async function btConnect(d){
+  const nm=d.name||"thiết bị";
+  try{
+    if(dev&&dev!==d&&dev.gatt.connected)dev.gatt.disconnect();
+    dev=d;d.removeEventListener("gattserverdisconnected",btGone);d.addEventListener("gattserverdisconnected",btGone);
+    btMsg("Đang kết nối "+nm+"...");
+    const srv=await d.gatt.connect();let ch=null;
+    for(const [s,c] of U){try{ch=await (await srv.getPrimaryService(s)).getCharacteristic(c);break}catch(e){}}
+    if(!ch){btQuiet=true;setTimeout(()=>{btQuiet=false},3000);btMsg("Kết nối "+nm+" được nhưng không thấy kênh dữ liệu cân. Module này có thể không phải loại BLE nối tiếp.");d.gatt.disconnect();btUI();return false}
+    await ch.startNotifications();ch.removeEventListener("characteristicvaluechanged",onData);ch.addEventListener("characteristicvaluechanged",onData);
+    btUI();btMsg("Đã kết nối: "+nm);return true;
+  }catch(e){btUI();btMsg("Không kết nối được "+nm+": "+(e&&e.message||"lỗi"));return false}
+}
+async function btScan(){
+  if(!navigator.bluetooth){btMsg("Trình duyệt này không hỗ trợ Bluetooth. Hãy mở trang bằng Chrome trên Android.");return}
+  try{
+    btMsg("Đang dò tìm thiết bị... hãy chọn thiết bị của cân trong bảng hiện ra");
+    const opt=S.btall?{acceptAllDevices:true,optionalServices:BT_SVC}:{filters:BT_SVC.map(s=>({services:[s]})),optionalServices:BT_SVC};
+    const d=await navigator.bluetooth.requestDevice(opt);
+    await btConnect(d);btPaired();
+  }catch(e){btUI();btMsg(e&&e.name==="NotFoundError"?"Chưa chọn thiết bị nào (hoặc không tìm thấy). Thử bật Bluetooth của điện thoại và cấp nguồn cho cân.":"Không dò được: "+(e&&e.message||"lỗi"))}
+}
+let btDs=[];
+async function btPaired(){
+  const box=$("btlist");
+  if(!navigator.bluetooth||!navigator.bluetooth.getDevices){box.innerHTML="";return}
+  try{btDs=await navigator.bluetooth.getDevices();
+    box.innerHTML=btDs.length?"<small>Thiết bị đã dùng:</small>"+btDs.map((d,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0"><b>${esc(d.name||"Thiết bị")}</b><button class="alt" data-i="${i}" style="flex:none;padding:8px 12px">Kết nối</button></div>`).join(""):""}catch(e){box.innerHTML=""}
+}
+function btInit(){
+  $("btscan").onclick=btScan;
+  $("btoff").onclick=()=>{if(dev&&dev.gatt&&dev.gatt.connected)dev.gatt.disconnect()};
+  $("conn").onclick=()=>{if(dev&&dev.gatt&&dev.gatt.connected)dev.gatt.disconnect();else btScan()};
+  $("btlist").onclick=e=>{const b=e.target.closest("button");if(b&&btDs[+b.dataset.i])btConnect(btDs[+b.dataset.i])};
+  btUI();btPaired();
+  if(!navigator.bluetooth){$("btst").textContent="Trang này chưa dùng được Bluetooth trên trình duyệt này (Safari trên iPhone không hỗ trợ). Hãy dùng Chrome trên Android hoặc trình duyệt Bluefy trên iPhone.";$("btscan").disabled=true}
+}
+let rawT=0;
+function onData(ev){
+  const t=new TextDecoder().decode(ev.target.value);
+  $("raw").textContent=($("raw").textContent+t.replace(/[\x00-\x1f]/g,c=>c==="\r"?"\\r":c==="\n"?"\\n":"<"+c.charCodeAt(0).toString(16)+">")).slice(-300);
+  buf+=t;const p=buf.split(/[\r\n]+/);buf=p.pop();if(buf.length>60)buf="";
+  p.forEach(l=>{const v=parseLine(l);if(v!==null)feed(v)});
+  clearTimeout(rawT);
+  if(buf){rawT=setTimeout(()=>{const l=buf;buf="";const v=parseLine(l);if(v!==null)feed(v)},150)}
+}
+function typingInit(){
+  const ids=["cname","cplate","cphone","cheads","mper","mxe"],next={cname:"cplate",cplate:"cphone",cphone:"cheads",mper:"mxe"};
+  ids.forEach(id=>{const e=$(id);
+    e.setAttribute("enterkeyhint",next[id]?"next":"done");
+    if(id==="cname"||id==="cplate"){e.setAttribute("autocomplete","off");e.setAttribute("autocorrect","off");e.setAttribute("spellcheck","false");e.setAttribute("autocapitalize",id==="cname"?"words":"characters")}
+    if(id==="cphone"||id==="cheads"||id==="mper"||id==="mxe")e.setAttribute("inputmode",id==="cphone"?"tel":"numeric");
+    e.addEventListener("keydown",ev=>{if(ev.key==="Enter"){ev.preventDefault();if(next[id])$(next[id]).focus();else e.blur()}});
+  });
+  document.addEventListener("focusin",e=>{if(ids.includes(e.target.id))document.body.classList.add("typing")});
+  document.addEventListener("focusout",e=>{if(ids.includes(e.target.id))setTimeout(()=>{if(!ids.includes(document.activeElement.id))document.body.classList.remove("typing")},60)});
+}
+function adrInit(){
+  const a=$("adr"),b=$("adb");
+  const sync=()=>{S.adr=a.value.trim();sv();b.value=S.adr?"bluefy://open?url="+S.adr:""};
+  a.value=S.adr||(/^https?:/.test(location.href)?location.href.split("#")[0]:"");sync();a.addEventListener("input",sync);
+  [a,b].forEach(e=>e.addEventListener("focus",()=>{try{e.select()}catch(x){}}));
+  const cp=async(inp,btn)=>{const t=inp.value;if(!t)return;let ok=false;
+    try{await navigator.clipboard.writeText(t);ok=true}catch(e){try{inp.select();inp.setSelectionRange(0,9999);ok=document.execCommand("copy")}catch(x){}}
+    btn.textContent=ok?"Đã chép":"Chạm giữ ô để chép";setTimeout(()=>{btn.textContent="Sao chép"},2500)};
+  $("cpa").onclick=()=>cp(a,$("cpa"));$("cpb").onclick=()=>cp(b,$("cpb"));
+}
+function kpInit(){
+  const i=$("typed"),kp=$("kp");
+  const apply=()=>{i.readOnly=!!S.kp;i.setAttribute("inputmode",S.kp?"none":"numeric");kp.classList.toggle("off",!S.kp)};
+  $("kpon").checked=!!S.kp;$("kpon").onchange=()=>{S.kp=$("kpon").checked;sv();apply()};
+  apply();
+  kp.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k;
+    if(k==="b")i.value=i.value.slice(0,-1);else if(k==="c")i.value="";else i.value+=k;
+    i.oninput()});
+}
+function dragPanel(w,h,key,dx,dy){
+  let P=null;try{P=JSON.parse(localStorage.getItem(key)||"null")}catch(e){}
+  const clamp=()=>{const r=w.getBoundingClientRect(),W=window.innerWidth,H=window.innerHeight;let x=parseFloat(w.style.left),y=parseFloat(w.style.top);
+    x=Math.min(Math.max(0,isNaN(x)?dx:x),Math.max(0,W-r.width));y=Math.min(Math.max(0,isNaN(y)?dy:y),Math.max(0,H-r.height));
+    w.style.left=x+"px";w.style.top=y+"px"};
+  if(P){w.style.left=P.x+"px";w.style.top=P.y+"px"}
+  let ox=0,oy=0,on=false;
+  h.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;on=true;const r=w.getBoundingClientRect();ox=e.clientX-r.left;oy=e.clientY-r.top;try{h.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
+  h.addEventListener("pointermove",e=>{if(!on)return;w.style.left=(e.clientX-ox)+"px";w.style.top=(e.clientY-oy)+"px";clamp()});
+  const end=()=>{if(!on)return;on=false;try{localStorage.setItem(key,JSON.stringify({x:parseFloat(w.style.left),y:parseFloat(w.style.top)}))}catch(e){}};
+  h.addEventListener("pointerup",end);h.addEventListener("pointercancel",end);
+  window.addEventListener("resize",clamp);
+  return clamp;
+}
+function kpInit(){
+  const i=$("typed"),w=$("kpw"),g=$("kp");
+  $("kpslot").appendChild(g);g.classList.remove("off");
+  const clamp=dragPanel(w,$("kph"),"pc-kpos",Math.max(0,(window.innerWidth-270)/2),260);
+  const apply=()=>{i.readOnly=!!S.kpw;i.setAttribute("inputmode",S.kpw?"none":"numeric");w.classList.toggle("off",!S.kpw);$("kpon").checked=!!S.kpw;if(S.kpw)clamp()};
+  $("kpon").onchange=()=>{S.kpw=$("kpon").checked;sv();apply()};
+  $("kpb").onclick=()=>{S.kpw=!S.kpw;sv();apply()};
+  $("kpx").onclick=()=>{S.kpw=false;sv();apply()};
+  apply();
+  g.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k;
+    if(k==="b")i.value=i.value.slice(0,-1);else if(k==="c")i.value="";else i.value+=k;
+    i.oninput()});
+}
+async function btFindChar(srv){
+  const found=[];let ch=null;
+  for(const [s,c] of U){
+    let svc;try{svc=await srv.getPrimaryService(s)}catch(e){continue}
+    found.push(s.slice(4,8));
+    try{ch=await svc.getCharacteristic(c)}catch(e){}
+    if(!ch){try{const cs=await svc.getCharacteristics();ch=cs.find(x=>x.properties&&(x.properties.notify||x.properties.indicate))||null}catch(e){}}
+    if(ch)break;
+  }
+  return {ch,found};
+}
+async function btConnect(d){
+  const nm=d.name||"thiết bị";
+  try{
+    if(dev&&dev!==d&&dev.gatt.connected)dev.gatt.disconnect();
+    dev=d;d.removeEventListener("gattserverdisconnected",btGone);d.addEventListener("gattserverdisconnected",btGone);
+    btMsg("Đang kết nối "+nm+"...");
+    let srv=null,err=null;
+    for(let i=1;i<=3&&!srv;i++){
+      try{srv=await d.gatt.connect()}catch(e){err=e;if(i<3){btMsg("Lần "+i+" chưa kết nối được, đang thử lại...");await new Promise(r=>setTimeout(r,900))}}
+    }
+    if(!srv)throw err||new Error("không mở được kết nối");
+    btMsg("Đã nối "+nm+", đang tìm kênh dữ liệu cân...");
+    const {ch,found}=await btFindChar(srv);
+    if(!ch){
+      btQuiet=true;setTimeout(()=>{btQuiet=false},3000);
+      btMsg("Đã nối "+nm+" nhưng không thấy kênh dữ liệu"+(found.length?" (có dịch vụ: "+found.join(", ")+")":" (không có dịch vụ nào đọc được)")+". Hãy chụp dòng này gửi người hỗ trợ.");
+      d.gatt.disconnect();btUI();return false;
+    }
+    await ch.startNotifications();ch.removeEventListener("characteristicvaluechanged",onData);ch.addEventListener("characteristicvaluechanged",onData);
+    btUI();btMsg("Đã kết nối: "+nm);return true;
+  }catch(e){
+    btUI();
+    btMsg("Không kết nối được "+nm+": "+((e&&e.name)?e.name+" – ":"")+((e&&e.message)||"lỗi")+". Hãy thoát hẳn phần mềm cân khác đang nối với cân, tắt rồi bật lại nguồn cân, rồi thử lại.");
+  }
+  return false;
+}
+let BT_TO=12000,btFirst=false;
+const btLogA=[];
+function btLog(t){const d=new Date(),p=n=>String(n).padStart(2,"0");btLogA.push(p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds())+" "+t);while(btLogA.length>14)btLogA.shift();const e=$("btlog");if(e){e.textContent=btLogA.join("\n");e.scrollTop=e.scrollHeight}}
+function btMsg(t){$("btst").textContent=t;$("state").textContent=t;btLog(t)}
+function withT(p,ms,label){let id;return Promise.race([p,new Promise((_,rej)=>{id=setTimeout(()=>rej(Object.assign(new Error(label+" quá "+Math.round(ms/1000)+" giây không phản hồi"),{name:"Timeout"})),ms)})]).finally(()=>clearTimeout(id))}
+function btSeen(ev){if(!btFirst){btFirst=true;btLog("Nhận gói dữ liệu đầu tiên: "+ev.target.value.byteLength+" byte")}}
+async function btFindChar(srv){
+  const found=[];let ch=null;
+  for(const [s,c] of U){
+    let svc;try{svc=await withT(srv.getPrimaryService(s),6000,"Tìm dịch vụ")}catch(e){continue}
+    found.push(s.slice(4,8));btLog("Thấy dịch vụ "+s.slice(4,8));
+    try{ch=await svc.getCharacteristic(c)}catch(e){}
+    if(!ch){try{const cs=await svc.getCharacteristics();
+      btLog("Các kênh: "+cs.map(x=>x.uuid.slice(4,8)+"("+["notify","indicate","read","write","writeWithoutResponse"].filter(k=>x.properties&&x.properties[k]).join("/")+")").join(", "));
+      ch=cs.find(x=>x.properties&&(x.properties.notify||x.properties.indicate))||null}catch(e){btLog("Không liệt kê được kênh: "+((e&&e.message)||e))}}
+    if(ch)break;
+  }
+  return {ch,found};
+}
+async function btConnect(d){
+  const nm=d.name||"thiết bị";btFirst=false;
+  try{
+    btLog("Chọn thiết bị: "+nm+" ("+String(d.id||"").slice(0,8)+")");
+    if(dev&&dev!==d&&dev.gatt.connected)dev.gatt.disconnect();
+    dev=d;d.removeEventListener("gattserverdisconnected",btGone);d.addEventListener("gattserverdisconnected",btGone);
+    btMsg("Đang kết nối "+nm+"...");
+    let srv=null,err=null;
+    for(let i=1;i<=3&&!srv;i++){
+      try{srv=await withT(d.gatt.connect(),BT_TO,"Kết nối")}
+      catch(e){err=e;btLog("Lần "+i+" lỗi: "+((e&&e.name)||"")+" "+((e&&e.message)||""));btQuiet=true;setTimeout(()=>{btQuiet=false},1500);try{d.gatt.disconnect()}catch(x){}if(i<3){btMsg("Lần "+i+" chưa được, đang thử lại...");await new Promise(r=>setTimeout(r,900))}}
+    }
+    if(!srv)throw err||new Error("không mở được kết nối");
+    btMsg("Đã nối "+nm+", đang tìm kênh dữ liệu cân...");
+    const {ch,found}=await btFindChar(srv);
+    if(!ch){
+      btQuiet=true;setTimeout(()=>{btQuiet=false},3000);
+      btMsg("Đã nối "+nm+" nhưng không thấy kênh dữ liệu"+(found.length?" (có dịch vụ: "+found.join(", ")+")":" (không có dịch vụ nào đọc được)")+". Hãy chụp nhật ký này gửi người hỗ trợ.");
+      d.gatt.disconnect();btUI();return false;
+    }
+    await withT(ch.startNotifications(),8000,"Bật nhận dữ liệu");
+    ch.removeEventListener("characteristicvaluechanged",onData);ch.addEventListener("characteristicvaluechanged",onData);
+    ch.removeEventListener("characteristicvaluechanged",btSeen);ch.addEventListener("characteristicvaluechanged",btSeen);
+    btUI();btMsg("Đã kết nối: "+nm+". Đặt vật lên cân để xem số.");
+    setTimeout(()=>{if(!btFirst&&dev===d&&d.gatt.connected)btMsg("Đã nối nhưng 8 giây chưa nhận được dữ liệu từ cân. Kiểm tra dây từ đầu cân sang module (RX/TX, GND) và tốc độ baud.")},8000);
+    return true;
+  }catch(e){
+    btUI();
+    btMsg("Không kết nối được "+nm+": "+((e&&e.name)?e.name+" – ":"")+((e&&e.message)||"lỗi")+". Hãy thoát hẳn phần mềm cân khác đang nối với cân, tắt rồi bật lại nguồn cân, rồi thử lại.");
+  }
+  return false;
+}
+function btLogInit(){
+  $("btcp").onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(btLogA.join("\n"));ok=true}catch(e){}
+    $("btcp").textContent=ok?"Đã chép":"Chạm giữ vào nhật ký để chép";setTimeout(()=>{$("btcp").textContent="Sao chép nhật ký"},2500)};
+  btLog("Sẵn sàng. Bấm Tìm thiết bị.");
+}
+let btBusy=false;
+async function btScan(){
+  if(!navigator.bluetooth){btMsg("Trình duyệt này không hỗ trợ Bluetooth. Hãy mở trang bằng Chrome trên Android hoặc Bluefy trên iPhone.");return}
+  if(btBusy){btLog("Đang chờ kết quả chọn thiết bị từ lần bấm trước...");return}
+  btBusy=true;
+  let wd=0;
+  try{
+    let inFrame=false;try{inFrame=window.top!==window.self}catch(e){inFrame=true}
+    btLog("Trang đang chạy: "+(inFrame?"TRONG KHUNG (iframe)":"trang chính"));
+    btMsg("Đang dò tìm thiết bị... hãy chọn thiết bị của cân trong bảng hiện ra");
+    const opt=S.btall?{acceptAllDevices:true,optionalServices:BT_SVC}:{filters:BT_SVC.map(s=>({services:[s]})),optionalServices:BT_SVC};
+    wd=setTimeout(()=>{btLog("Sau 25 giây Bluefy vẫn chưa trả lại thiết bị bạn đã chọn."+(inFrame?" Rất có thể Bluefy không gửi được kết quả cho trang đang nằm trong khung của claude.ai. Hãy dùng bản riêng đưa lên địa chỉ web riêng.":" Hãy thử bỏ tick 'cho phép kết nối nền' trong bảng chọn rồi chọn lại."));$("btst").textContent="Bluefy chưa trả kết quả chọn thiết bị (xem nhật ký bên dưới)."},25000);
+    const d=await navigator.bluetooth.requestDevice(opt);
+    clearTimeout(wd);
+    await btConnect(d);btPaired();
+  }catch(e){
+    clearTimeout(wd);btUI();
+    btMsg(e&&e.name==="NotFoundError"?"Chưa chọn thiết bị nào (hoặc không tìm thấy). Thử bật Bluetooth điện thoại và cấp nguồn cho cân.":"Không dò được: "+((e&&e.name)?e.name+" – ":"")+((e&&e.message)||"lỗi"));
+  }finally{clearTimeout(wd);btBusy=false}
+}
+function gInit(){
+  const u=location.href;$("adg").value=u;$("adg").addEventListener("focus",()=>{try{$("adg").select()}catch(e){}});
+  $("cpg").onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(u);ok=true}catch(e){}$("cpg").textContent=ok?"Đã chép":"Chạm giữ ô để chép";setTimeout(()=>{$("cpg").textContent="Sao chép"},2500)};
+}
+function dock(){document.body.classList.remove("dtop")}
+function syncSnd(){$("snd").textContent=S.say?"🔊 Đọc":"🔇 Tắt";$("snd").setAttribute("aria-pressed",S.say?"true":"false");$("say").checked=S.say}
+$("snd").onclick=()=>{S.say=!S.say;sv();syncSnd();if(S.say)speak(0);else{try{speechSynthesis.cancel()}catch(e){}}};
+function floatInit(){
+  const w=$("wid"),h=$("wh");let P=null;try{P=JSON.parse(localStorage.getItem("pc-pos")||"null")}catch(e){}
+  const clamp=()=>{const r=w.getBoundingClientRect(),W=window.innerWidth,H=window.innerHeight;let x=parseFloat(w.style.left),y=parseFloat(w.style.top);
+    x=Math.min(Math.max(0,isNaN(x)?W-r.width-8:x),Math.max(0,W-r.width));y=Math.min(Math.max(0,isNaN(y)?130:y),Math.max(0,H-r.height));
+    w.style.left=x+"px";w.style.top=y+"px"};
+  if(P){w.style.left=P.x+"px";w.style.top=P.y+"px"}
+  clamp();
+  let ox=0,oy=0,on=false;
+  h.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;on=true;const r=w.getBoundingClientRect();ox=e.clientX-r.left;oy=e.clientY-r.top;try{h.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
+  h.addEventListener("pointermove",e=>{if(!on)return;w.style.left=(e.clientX-ox)+"px";w.style.top=(e.clientY-oy)+"px";clamp()});
+  const end=()=>{if(!on)return;on=false;try{localStorage.setItem("pc-pos",JSON.stringify({x:parseFloat(w.style.left),y:parseFloat(w.style.top)}))}catch(e){}};
+  h.addEventListener("pointerup",end);h.addEventListener("pointercancel",end);
+  window.addEventListener("resize",clamp);
+  $("wmin").onclick=()=>{w.classList.toggle("min");$("wmin").textContent=w.classList.contains("min")?"+":"–";clamp()};
+}
+dock();floatInit();syncSnd();btInit();btLogInit();gInit();typingInit();adrInit();kpInit();wake();render();
+</script>
+</body>
+</html>
