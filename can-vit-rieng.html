@@ -108,6 +108,9 @@ body.typing .w{display:none}
 .kp button{padding:0;height:44px;font-size:20px;font-weight:800;background:var(--panel);color:var(--ink);border:1.5px solid var(--line);touch-action:manipulation}
 .w.min .kp{display:none}
 .kpw{width:min(80vw,270px)}.kpw.off{display:none}
+.w{touch-action:none;-webkit-user-select:none;user-select:none}
+.w input,.w button{touch-action:manipulation}
+.wh{cursor:grab}
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 </head>
@@ -185,6 +188,7 @@ body.typing .w{display:none}
     <label>Hiện bàn phím số nhỏ riêng (kéo thả được, thay bàn phím điện thoại)<input type="checkbox" id="kpon"></label>
     <label>Đảo ngược số (đầu XK3190)<input type="checkbox" id="rev"></label>
     <p id="raw" aria-label="Dữ liệu thô từ cân"></p>
+    <p style="font-size:13px;color:var(--mute);margin:8px 0 0">Phiên bản: 30/12/2026 · thanh chốt kéo được ở mọi chỗ trống</p>
   </details>
 </main>
 <div class="w kpw off" id="kpw"><div class="in"><div class="wh" id="kph"><span>⠿ Bàn phím số</span><span><button class="alt wb" id="kpx" aria-label="Đóng bàn phím số">×</button></span></div><div id="kpslot"></div></div></div>
@@ -647,7 +651,7 @@ function dragPanel(w,h,key,dx,dy){
     w.style.left=x+"px";w.style.top=y+"px"};
   if(P){w.style.left=P.x+"px";w.style.top=P.y+"px"}
   let ox=0,oy=0,on=false;
-  h.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;on=true;const r=w.getBoundingClientRect();ox=e.clientX-r.left;oy=e.clientY-r.top;try{h.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
+  h.addEventListener("pointerdown",e=>{if(e.target.closest("button,input,textarea,select,a,label"))return;on=true;const r=w.getBoundingClientRect();ox=e.clientX-r.left;oy=e.clientY-r.top;try{h.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
   h.addEventListener("pointermove",e=>{if(!on)return;w.style.left=(e.clientX-ox)+"px";w.style.top=(e.clientY-oy)+"px";clamp()});
   const end=()=>{if(!on)return;on=false;try{localStorage.setItem(key,JSON.stringify({x:parseFloat(w.style.left),y:parseFloat(w.style.top)}))}catch(e){}};
   h.addEventListener("pointerup",end);h.addEventListener("pointercancel",end);
@@ -657,7 +661,7 @@ function dragPanel(w,h,key,dx,dy){
 function kpInit(){
   const i=$("typed"),w=$("kpw"),g=$("kp");
   $("kpslot").appendChild(g);g.classList.remove("off");
-  const clamp=dragPanel(w,$("kph"),"pc-kpos",Math.max(0,(window.innerWidth-270)/2),260);
+  const clamp=dragPanel(w,w,"pc-kpos",Math.max(0,(window.innerWidth-270)/2),260);
   const apply=()=>{i.readOnly=!!S.kpw;i.setAttribute("inputmode",S.kpw?"none":"numeric");w.classList.toggle("off",!S.kpw);$("kpon").checked=!!S.kpw;if(S.kpw)clamp()};
   $("kpon").onchange=()=>{S.kpw=$("kpon").checked;sv();apply()};
   $("kpb").onclick=()=>{S.kpw=!S.kpw;sv();apply()};
@@ -784,18 +788,62 @@ function gInit(){
   const u=location.href;$("adg").value=u;$("adg").addEventListener("focus",()=>{try{$("adg").select()}catch(e){}});
   $("cpg").onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(u);ok=true}catch(e){}$("cpg").textContent=ok?"Đã chép":"Chạm giữ ô để chép";setTimeout(()=>{$("cpg").textContent="Sao chép"},2500)};
 }
+let BT_FAST=2000;
+function rawErr(e){
+  try{
+    if(e==null)return String(e);
+    if(typeof e==="string")return e||"(chuỗi rỗng)";
+    let s=((e.name||"")+" "+(e.message||"")).trim();
+    if(!s){try{s=JSON.stringify(e)}catch(x){}}
+    if(!s||s==="{}")s=Object.prototype.toString.call(e)+" "+String(e);
+    return s.trim();
+  }catch(x){return "lỗi không đọc được"}
+}
+async function btScan(){
+  if(!navigator.bluetooth){btMsg("Trình duyệt này không hỗ trợ Bluetooth. Hãy mở trang bằng Chrome trên Android hoặc Bluefy trên iPhone.");return}
+  if(btBusy){btLog("Đang chờ kết quả chọn thiết bị từ lần bấm trước...");return}
+  btBusy=true;let wd=0;
+  try{
+    let inFrame=false;try{inFrame=window.top!==window.self}catch(x){inFrame=true}
+    btLog("Trang đang chạy: "+(inFrame?"TRONG KHUNG (iframe)":"trang chính")+" · "+String(navigator.userAgent).slice(0,70));
+    btMsg("Đang dò tìm thiết bị... hãy chọn thiết bị của cân trong bảng hiện ra");
+    const short16=[0xffe0,0xfff0,0xae00,0xffb0,0xffe5];
+    const tries=[
+      ["đầy đủ",S.btall?{acceptAllDevices:true,optionalServices:BT_SVC}:{filters:BT_SVC.map(s=>({services:[s]})),optionalServices:BT_SVC}],
+      ["mã ngắn",{acceptAllDevices:true,optionalServices:short16}],
+      ["không khai báo dịch vụ",{acceptAllDevices:true}]
+    ];
+    wd=setTimeout(()=>{btLog("Sau 25 giây Bluefy vẫn chưa trả lại thiết bị bạn đã chọn."+(inFrame?" Có thể do trang nằm trong khung.":""));$("btst").textContent="Bluefy chưa trả kết quả chọn thiết bị (xem nhật ký bên dưới)."},25000);
+    let d=null,lastErr=null;
+    for(let i=0;i<tries.length&&!d;i++){
+      const t0=Date.now();
+      try{d=await navigator.bluetooth.requestDevice(tries[i][1]);btLog("Cách "+(i+1)+" ("+tries[i][0]+") chọn được thiết bị")}
+      catch(e){
+        lastErr=e;const ms=Date.now()-t0;
+        btLog("Cách "+(i+1)+" ("+tries[i][0]+") lỗi sau "+ms+"ms: "+rawErr(e));
+        if(ms>BT_FAST)break;
+      }
+    }
+    clearTimeout(wd);
+    if(!d)throw lastErr||new Error("không chọn được thiết bị");
+    await btConnect(d);btPaired();
+  }catch(e){
+    clearTimeout(wd);btUI();
+    btMsg(e&&e.name==="NotFoundError"?"Chưa chọn thiết bị nào (hoặc không tìm thấy). Thử bật Bluetooth điện thoại và cấp nguồn cho cân.":"Không dò được: "+rawErr(e)+". Hãy chụp nhật ký bên dưới gửi người hỗ trợ.");
+  }finally{clearTimeout(wd);btBusy=false}
+}
 function dock(){document.body.classList.remove("dtop")}
 function syncSnd(){$("snd").textContent=S.say?"🔊 Đọc":"🔇 Tắt";$("snd").setAttribute("aria-pressed",S.say?"true":"false");$("say").checked=S.say}
 $("snd").onclick=()=>{S.say=!S.say;sv();syncSnd();if(S.say)speak(0);else{try{speechSynthesis.cancel()}catch(e){}}};
 function floatInit(){
-  const w=$("wid"),h=$("wh");let P=null;try{P=JSON.parse(localStorage.getItem("pc-pos")||"null")}catch(e){}
+  const w=$("wid"),h=w;let P=null;try{P=JSON.parse(localStorage.getItem("pc-pos")||"null")}catch(e){}
   const clamp=()=>{const r=w.getBoundingClientRect(),W=window.innerWidth,H=window.innerHeight;let x=parseFloat(w.style.left),y=parseFloat(w.style.top);
     x=Math.min(Math.max(0,isNaN(x)?W-r.width-8:x),Math.max(0,W-r.width));y=Math.min(Math.max(0,isNaN(y)?130:y),Math.max(0,H-r.height));
     w.style.left=x+"px";w.style.top=y+"px"};
   if(P){w.style.left=P.x+"px";w.style.top=P.y+"px"}
   clamp();
   let ox=0,oy=0,on=false;
-  h.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;on=true;const r=w.getBoundingClientRect();ox=e.clientX-r.left;oy=e.clientY-r.top;try{h.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
+  h.addEventListener("pointerdown",e=>{if(e.target.closest("button,input,textarea,select,a,label"))return;on=true;const r=w.getBoundingClientRect();ox=e.clientX-r.left;oy=e.clientY-r.top;try{h.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
   h.addEventListener("pointermove",e=>{if(!on)return;w.style.left=(e.clientX-ox)+"px";w.style.top=(e.clientY-oy)+"px";clamp()});
   const end=()=>{if(!on)return;on=false;try{localStorage.setItem("pc-pos",JSON.stringify({x:parseFloat(w.style.left),y:parseFloat(w.style.top)}))}catch(e){}};
   h.addEventListener("pointerup",end);h.addEventListener("pointercancel",end);
